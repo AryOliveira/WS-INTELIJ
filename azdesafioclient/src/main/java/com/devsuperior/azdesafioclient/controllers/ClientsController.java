@@ -21,7 +21,7 @@ import java.util.Optional;
 @RequestMapping(value = "/clients")
 public class ClientsController {
 
-    //INGETANDO COMPONENTE CLIENTS RESPOSITORY
+    //INJETANDO COMPONENTE CLIENTS RESPOSITORY
     @Autowired
     private ClientsService service;
 
@@ -32,7 +32,7 @@ public class ClientsController {
       return ResponseEntity.ok(dto);
     }
 
-    //CONTROLA PARA RESPONDER UMA LISTA DE CLIENTES PAGINADOS
+    //PEGA UMA LISTA DE CLIENTES PAGINADOS
     @GetMapping
     public ResponseEntity<Page<ClientsDTO>> findAll(Pageable pageable) {
         Page<ClientsDTO> dto = service.findAll(pageable);
@@ -47,14 +47,19 @@ public class ClientsController {
                 .buildAndExpand(dto.getId()).toUri();
         return ResponseEntity.created(uri).body(dto);
     }
-    //CONTROLA PARA RESPONDER PELA REQUISIÇÃO GET QUE RETORNA UMA STRING
+    //ATUALIZA REQUISIÇÃO CLIENT
     @PutMapping(value = "/{id}")
     public ResponseEntity<ClientsDTO> update(@PathVariable Long id, @RequestBody ClientsDTO dto ) {
         dto = service.update(id, dto);
         return ResponseEntity.ok(dto);
     }
 
-
+    //DELETA CLIENT POR ID
+    @DeleteMapping(value = "/{id}")
+    public ResponseEntity<Void> delete(@PathVariable Long id) {
+        service.delete(id);
+        return ResponseEntity.noContent().build();
+    }
 
 }
 

@@ -62,6 +62,12 @@ public class ClientsService {
         entity.setIncome(dto.getIncome());
         entity.setBirthDate(dto.birthDate());
         entity.setChildren(dto.getChildren());
-
     }
+
+    // DELETA UM CLIENT POR ID
+    @Transactional
+    public void delete(long id) {
+        repository.deleteById(id);
+    }
+
 }
