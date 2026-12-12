@@ -32,4 +32,20 @@ public class ClientsService {
         Page<Clients> result = repository.findAll(pageable);
         return result.map(x -> new ClientsDTO(x));
     }
+
+    // INSERINDO DADOS DE CLIENT NO BANCO
+    @Transactional
+    public ClientsDTO insert(ClientsDTO dto) {
+
+        Clients entity = new Clients();
+        entity.setName(dto.getName());
+        entity.setCpf(dto.getCpf());
+        entity.setIncome(dto.getIncome());
+        entity.setBirthDate(dto.birthDate());
+        entity.setChildren(dto.getChildren());
+        //SALVANDO A ENTIDADE NO BANCO
+        entity = repository.save(entity);
+        //RETORNANDO E RECONVERTENDO PARA DTO
+        return new ClientsDTO(entity);
+    }
 }
