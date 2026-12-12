@@ -1,0 +1,11 @@
+INSERT INTO tb_clients (name, cpf, income, birth_date, children) VALUES ('Conceição Evaristo', '10619244881', 5500.0, '1946-11-29', 2);
+INSERT INTO tb_clients (name, cpf, income, birth_date, children) VALUES ('Lázaro Ramos', '10619244882', 8500.0, '1978-11-01', 2);
+INSERT INTO tb_clients (name, cpf, income, birth_date, children) VALUES ('Clarice Lispector', '10619244883', 7200.0, '1920-12-10', 2);
+INSERT INTO tb_clients (name, cpf, income, birth_date, children) VALUES ('Jorge Amado', '10619244884', 6800.0, '1912-08-10', 1);
+INSERT INTO tb_clients (name, cpf, income, birth_date, children) VALUES ('Carolina Maria de Jesus', '10619244885', 4500.0, '1914-03-14', 3);
+INSERT INTO tb_clients (name, cpf, income, birth_date, children) VALUES ('Machado de Assis', '10619244886', 9200.0, '1839-06-21', 0);
+INSERT INTO tb_clients (name, cpf, income, birth_date, children) VALUES ('Fernanda Montenegro', '10619244887', 12000.0, '1929-10-16', 2);
+INSERT INTO tb_clients (name, cpf, income, birth_date, children) VALUES ('Ariano Suassuna', '10619244888', 7800.0, '1927-06-16', 6);
+INSERT INTO tb_clients (name, cpf, income, birth_date, children) VALUES ('Cecília Meireles', '10619244889', 6100.0, '1901-11-07', 3);
+INSERT INTO tb_clients (name, cpf, income, birth_date, children) VALUES ('Milton Santos', '10619244890', 9500.0, '1926-05-03', 1);
+INSERT INTO tb_clients (name, cpf, income, birth_date, children) VALUES ('Djamila Ribeiro', '10619244891', 8900.0, '1980-08-01', 1);
