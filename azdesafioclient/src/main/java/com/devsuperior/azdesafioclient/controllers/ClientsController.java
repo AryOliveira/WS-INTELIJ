@@ -47,6 +47,14 @@ public class ClientsController {
                 .buildAndExpand(dto.getId()).toUri();
         return ResponseEntity.created(uri).body(dto);
     }
+    //CONTROLA PARA RESPONDER PELA REQUISIÇÃO GET QUE RETORNA UMA STRING
+    @PutMapping(value = "/{id}")
+    public ResponseEntity<ClientsDTO> update(@PathVariable Long id, @RequestBody ClientsDTO dto ) {
+        dto = service.update(id, dto);
+        return ResponseEntity.ok(dto);
+    }
+
+
 
 }
 

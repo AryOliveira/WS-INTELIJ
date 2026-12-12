@@ -38,14 +38,30 @@ public class ClientsService {
     public ClientsDTO insert(ClientsDTO dto) {
 
         Clients entity = new Clients();
+        copyDtoToEntity(dto, entity);
+        //ISERINDO A ENTIDADE NO BANCO
+        entity = repository.save(entity);
+        //RETORNANDO E RECONVERTENDO PARA DTO
+        return new ClientsDTO(entity);
+    }
+    //ATUALIZANDO DADOS DE CLIENT NO BANCO
+    @Transactional
+    public ClientsDTO update(Long id, ClientsDTO dto) {
+
+        Clients entity = repository.getReferenceById(id);
+        copyDtoToEntity(dto, entity);
+        //ATUALIZANDO A ENTIDADE NO BANCO
+        entity = repository.save(entity);
+        //RETORNANDO E RECONVERTENDO PARA DTO
+        return new ClientsDTO(entity);
+    }
+
+    private void copyDtoToEntity(ClientsDTO dto, Clients entity) {
         entity.setName(dto.getName());
         entity.setCpf(dto.getCpf());
         entity.setIncome(dto.getIncome());
         entity.setBirthDate(dto.birthDate());
         entity.setChildren(dto.getChildren());
-        //SALVANDO A ENTIDADE NO BANCO
-        entity = repository.save(entity);
-        //RETORNANDO E RECONVERTENDO PARA DTO
-        return new ClientsDTO(entity);
+
     }
 }
