@@ -6,10 +6,12 @@ import jakarta.validation.constraints.PastOrPresent;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 
+import java.time.Instant;
 import java.time.LocalDate;
 
 //Classe para TRANFERIR os Dados Necessarios para Consulta
 public class ClientsDTO {
+
     private Long id;
     @Size(min = 3, max = 80, message = "Nome precisa ter de 3 a 80 caracteres!")
     @NotBlank(message = "Campo Nome Requerido!")
@@ -61,7 +63,7 @@ public class ClientsDTO {
         return income;
     }
 
-    public LocalDate birthDate() {
+    public LocalDate getBirthDate () {
         return birthDate;
     }
 

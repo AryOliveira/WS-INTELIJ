@@ -3,6 +3,7 @@ package com.devsuperior.azdesafioclient.dto;
 import java.time.Instant;
 
 public class CustomError {
+
     private Instant timestamp;
     private Integer status;
     private String error;

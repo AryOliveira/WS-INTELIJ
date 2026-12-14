@@ -4,6 +4,7 @@ import com.devsuperior.azdesafioclient.dto.ClientsDTO;
 import com.devsuperior.azdesafioclient.entities.Clients;
 import com.devsuperior.azdesafioclient.repositories.ClientsRepository;
 import com.devsuperior.azdesafioclient.services.ClientsService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -41,7 +42,7 @@ public class ClientsController {
 
     //INSERE CLIENTE NO BANCO E NO CORPO DA REQUISIÇÃO
     @PostMapping
-    public ResponseEntity<ClientsDTO> insert(@RequestBody ClientsDTO dto) {
+    public ResponseEntity<ClientsDTO> insert(@Valid @RequestBody ClientsDTO dto) {
         dto = service.insert(dto);
         URI uri = ServletUriComponentsBuilder.fromCurrentRequest().path("/{id}")
                 .buildAndExpand(dto.getId()).toUri();
@@ -49,7 +50,7 @@ public class ClientsController {
     }
     //ATUALIZA REQUISIÇÃO CLIENT
     @PutMapping(value = "/{id}")
-    public ResponseEntity<ClientsDTO> update(@PathVariable Long id, @RequestBody ClientsDTO dto ) {
+    public ResponseEntity<ClientsDTO> update(@PathVariable Long id, @Valid @RequestBody ClientsDTO dto ) {
         dto = service.update(id, dto);
         return ResponseEntity.ok(dto);
     }

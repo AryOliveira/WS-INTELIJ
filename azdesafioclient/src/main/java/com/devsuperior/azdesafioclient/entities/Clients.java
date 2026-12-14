@@ -65,8 +65,7 @@ public class Clients {
         this.income = income;
     }
 
-    public LocalDate getBirthDate() {
-        return birthDate;
+    public LocalDate getBirthDate() { return birthDate;
     }
 
     public void setBirthDate(LocalDate birthDate) {

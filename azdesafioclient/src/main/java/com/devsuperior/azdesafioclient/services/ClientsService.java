@@ -42,7 +42,6 @@ public class ClientsService {
     // INSERINDO DADOS DE CLIENT NO BANCO
     @Transactional
     public ClientsDTO insert(ClientsDTO dto) {
-
         Clients entity = new Clients();
         copyDtoToEntity(dto, entity);
         //ISERINDO A ENTIDADE NO BANCO
@@ -70,7 +69,7 @@ public class ClientsService {
         entity.setName(dto.getName());
         entity.setCpf(dto.getCpf());
         entity.setIncome(dto.getIncome());
-        entity.setBirthDate(dto.birthDate());
+        entity.setBirthDate(dto.getBirthDate());
         entity.setChildren(dto.getChildren());
     }
 
